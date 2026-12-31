@@ -143,6 +143,72 @@
       box-shadow: none !important;
     }
 
+    .event-box {
+      margin-top: 28px;
+      padding: 20px 22px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid #fbcfe8;
+      text-align: left;
+    }
+
+    .event-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .event-pill {
+      font-size: 12px;
+      font-weight: 700;
+      color: #be185d;
+      background: #fce7f3;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .event-top h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #1f1018;
+    }
+
+    .event-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .event-list li {
+      background: #fff5f8;
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .event-list .label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #9d174d;
+      margin-bottom: 2px;
+    }
+
+    .event-list .value {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #2b1922;
+    }
+
+    .event-desc {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #5c4350;
+    }
+
     @keyframes popIn {
       from {
         opacity: 0;
@@ -180,6 +246,32 @@
       <h2 id="resultTitle">aferin adam ol böyle</h2>
       <button class="reset-link" id="resetBtn" type="button">Başa dön</button>
     </div>
+
+    <section class="event-box" aria-labelledby="event-heading">
+      <div class="event-top">
+        <span class="event-pill">Etkinlik Detayı</span>
+        <h2 id="event-heading">Pazar Buluşması</h2>
+      </div>
+
+      <ul class="event-list">
+        <li>
+          <span class="label">Tarih</span>
+          <span class="value">Pazar</span>
+        </li>
+        <li>
+          <span class="label">Saat</span>
+          <span class="value">saati sen seçç</span>
+        </li>
+        <li>
+          <span class="label">Konum</span>
+          <span class="value">üsküdar tabii kii 😉</span>
+        </li>
+      </ul>
+
+      <p class="event-desc">
+        İzin ve zaman durumuna göre en rahat olacağınız saatte buluşmak üzere planlandı.
+      </p>
+    </section>
   </main>
 
   <script>
@@ -240,25 +332,4 @@
 
     yesBtn.addEventListener("click", () => {
       arena.style.display = "none";
-      subtitle.textContent = "";
-      resultTitle.textContent = "aferin adam ol böyle";
-      resultBox.classList.add("show");
-    });
-
-    resetBtn.addEventListener("click", () => {
-      noAttempts = 0;
-      yesScale = 1;
-      tx = 0;
-      ty = 0;
-      yesBtn.style.transform = "scale(1)";
-      yesBtn.style.padding = "16px 34px";
-      noBtn.style.setProperty("--tx", "0px");
-      noBtn.style.setProperty("--ty", "0px");
-      noBtn.style.transform = "translate(0px, 0px)";
-      subtitle.textContent = "Birini seç bakalım...";
-      resultBox.classList.remove("show");
-      arena.style.display = "flex";
-    });
-  </script>
-</body>
-</html>
+      subtitle.textContent =
