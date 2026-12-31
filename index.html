@@ -402,8 +402,7 @@
     const savedReplyText = document.getElementById("savedReplyText");
 
     const STORAGE_KEY = "pazar_bulusma_yaniti";
-    // Kendi numaranı ülke koduyla yaz, örn: "905551234567" (boş bırakırsan kişi seçtirir)
-    const WHATSAPP_PHONE = "";
+    const WHATSAPP_PHONE = "905300204557";
 
     let noAttempts = 0;
     let yesScale = 1;
@@ -414,96 +413,4 @@
       "Öyle Miiiiiii ??",
       "Buluşmamakta Israr Ediyosun Heeeee",
       "Yok Buluşacağız Kabul Etmiyorum",
-      "Başka Seçneğin Kalmadı Gibi Güzelimm 😉 ",
-      "AFEERRRRRİİİNNN "
-    ];
-
-    function renderSavedReply() {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved && saved.trim()) {
-        savedReplyText.textContent = saved.trim();
-        savedReply.classList.add("show");
-      } else {
-        savedReplyText.textContent = "";
-        savedReply.classList.remove("show");
-      }
-    }
-
-    function triggerNoEffect(e) {
-      if (e) e.preventDefault();
-      noAttempts += 1;
-
-      yesScale = Math.min(yesScale + 0.18, 2.35);
-      const extraPadY = Math.min(noAttempts * 3, 24);
-      const extraPadX = Math.min(noAttempts * 6, 48);
-
-      yesBtn.style.transform = `scale(${yesScale})`;
-      yesBtn.style.padding = `${16 + extraPadY}px ${34 + extraPadX}px`;
-
-      const maxOffsetX = 90;
-      const maxOffsetY = 45;
-      tx = Math.round((Math.random() * 2 - 1) * maxOffsetX);
-      ty = Math.round((Math.random() * 2 - 1) * maxOffsetY);
-
-      noBtn.style.setProperty("--tx", `${tx}px`);
-      noBtn.style.setProperty("--ty", `${ty}px`);
-      noBtn.style.transform = `translate(${tx}px, ${ty}px)`;
-
-      noBtn.classList.remove("wiggle");
-      void noBtn.offsetWidth;
-      noBtn.classList.add("wiggle");
-
-      const msgIndex = Math.min(noAttempts - 1, teasingMessages.length - 1);
-      subtitle.textContent = teasingMessages[msgIndex];
-    }
-
-    noBtn.addEventListener("pointerdown", triggerNoEffect);
-
-    yesBtn.addEventListener("click", () => {
-      arena.style.display = "none";
-      subtitle.textContent = "";
-      resultTitle.textContent = "aferin adam ol böyle";
-      resultBox.classList.add("show");
-      renderSavedReply();
-    });
-
-    replyForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const text = replyInput.value.trim();
-      if (!text) return;
-      localStorage.setItem(STORAGE_KEY, text);
-      renderSavedReply();
-      replyInput.value = "";
-    });
-
-    whatsappBtn.addEventListener("click", () => {
-      const currentText = replyInput.value.trim() || localStorage.getItem(STORAGE_KEY) || "Pazar günü buluşuyoruz!";
-      if (replyInput.value.trim()) {
-        localStorage.setItem(STORAGE_KEY, replyInput.value.trim());
-        renderSavedReply();
-      }
-      const message = encodeURIComponent(`Pazar Buluşması Yanıtım: ${currentText}`);
-      const phone = WHATSAPP_PHONE.replace(/\D/g, "");
-      const url = phone
-        ? `https://wa.me/${phone}?text=${message}`
-        : `https://wa.me/?text=${message}`;
-      window.location.href = url;
-    });
-
-    resetBtn.addEventListener("click", () => {
-      noAttempts = 0;
-      yesScale = 1;
-      tx = 0;
-      ty = 0;
-      yesBtn.style.transform = "scale(1)";
-      yesBtn.style.padding = "16px 34px";
-      noBtn.style.setProperty("--tx", "0px");
-      noBtn.style.setProperty("--ty", "0px");
-      noBtn.style.transform = "translate(0px, 0px)";
-      subtitle.textContent = "Birini seç bakalım...";
-      resultBox.classList.remove("show");
-      arena.style.display = "flex";
-    });
-  </script>
-</body>
-</html>
+      "Başka Seçneğin Kal
