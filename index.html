@@ -143,16 +143,17 @@
       box-shadow: none !important;
     }
 
-    .event-box {
+    .event-card {
       margin-top: 28px;
       padding: 20px 22px;
       border-radius: 20px;
-      background: rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.72);
       border: 1px solid #fbcfe8;
       text-align: left;
+      box-shadow: 0 10px 28px rgba(219, 39, 119, 0.08);
     }
 
-    .event-top {
+    .event-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -160,50 +161,53 @@
       margin-bottom: 14px;
     }
 
-    .event-pill {
+    .event-tag {
       font-size: 12px;
       font-weight: 700;
       color: #be185d;
       background: #fce7f3;
-      padding: 5px 12px;
+      padding: 4px 10px;
       border-radius: 999px;
     }
 
-    .event-top h2 {
-      font-size: 1.2rem;
+    .event-header h2 {
+      font-size: 1.25rem;
       font-weight: 700;
       color: #1f1018;
+      margin: 0;
     }
 
-    .event-list {
+    .event-meta {
       list-style: none;
+      padding: 0;
+      margin: 0 0 14px;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
       gap: 10px;
-      margin-bottom: 14px;
     }
 
-    .event-list li {
+    .event-meta li {
       background: #fff5f8;
       border-radius: 12px;
       padding: 10px 12px;
     }
 
-    .event-list .label {
+    .meta-label {
       display: block;
       font-size: 0.75rem;
       font-weight: 600;
-      color: #9d174d;
+      color: #831843;
       margin-bottom: 2px;
     }
 
-    .event-list .value {
+    .meta-value {
       font-size: 0.95rem;
       font-weight: 700;
       color: #2b1922;
     }
 
-    .event-desc {
+    .event-note {
+      margin: 0;
       font-size: 0.9rem;
       line-height: 1.5;
       color: #5c4350;
@@ -247,28 +251,28 @@
       <button class="reset-link" id="resetBtn" type="button">Başa dön</button>
     </div>
 
-    <section class="event-box" aria-labelledby="event-heading">
-      <div class="event-top">
-        <span class="event-pill">Etkinlik Detayı</span>
-        <h2 id="event-heading">Pazar Buluşması</h2>
+    <section class="event-card" aria-labelledby="event-title">
+      <div class="event-header">
+        <span class="event-tag">Etkinlik Detayı</span>
+        <h2 id="event-title">Pazar Buluşması</h2>
       </div>
 
-      <ul class="event-list">
+      <ul class="event-meta">
         <li>
-          <span class="label">Tarih</span>
-          <span class="value">Pazar</span>
+          <span class="meta-label">Tarih</span>
+          <span class="meta-value">Pazar</span>
         </li>
         <li>
-          <span class="label">Saat</span>
-          <span class="value">saati sen seçç</span>
+          <span class="meta-label">Saat</span>
+          <span class="meta-value">Uygun bir vakit</span>
         </li>
         <li>
-          <span class="label">Konum</span>
-          <span class="value">üsküdar tabii kii 😉</span>
+          <span class="meta-label">Konum</span>
+          <span class="meta-value">Buluşma noktası</span>
         </li>
       </ul>
 
-      <p class="event-desc">
+      <p class="event-note">
         İzin ve zaman durumuna göre en rahat olacağınız saatte buluşmak üzere planlandı.
       </p>
     </section>
@@ -289,11 +293,11 @@
     let ty = 0;
 
     const teasingMessages = [
-      "O butona basınca etkisi olmuyor, 'Buluşuyoruz' büyüdü 👀",
-      "Yine 'Buluşuyoruz' biraz daha büyüdü...",
-      "Bu seçenek devre dışı, diğeri kocaman oldu fark ettin mi?",
-      "Buluşmuyoruz şıkkı kabul edilmedi, denemeye devam edersen ekranı kaplayacak 😄",
-      "Artık tek mantıklı seçenek ortada duruyor gibi ✨"
+      "Öyle Miiiiiii ??",
+      "Buluşmamakta Israr Ediyosun Heeeee",
+      "Yok Buluşacağız Kabul Etmiyorum",
+      "Başka Seçneğin Kalmadı Gibi Güzelimm 😉 ",
+      "AFEERRRRRİİİNNN "
     ];
 
     function triggerNoEffect(e) {
@@ -332,4 +336,25 @@
 
     yesBtn.addEventListener("click", () => {
       arena.style.display = "none";
-      subtitle.textContent =
+      subtitle.textContent = "";
+      resultTitle.textContent = "aferin adam ol böyle";
+      resultBox.classList.add("show");
+    });
+
+    resetBtn.addEventListener("click", () => {
+      noAttempts = 0;
+      yesScale = 1;
+      tx = 0;
+      ty = 0;
+      yesBtn.style.transform = "scale(1)";
+      yesBtn.style.padding = "16px 34px";
+      noBtn.style.setProperty("--tx", "0px");
+      noBtn.style.setProperty("--ty", "0px");
+      noBtn.style.transform = "translate(0px, 0px)";
+      subtitle.textContent = "Birini seç bakalım...";
+      resultBox.classList.remove("show");
+      arena.style.display = "flex";
+    });
+  </script>
+</body>
+</html>
