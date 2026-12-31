@@ -143,76 +143,6 @@
       box-shadow: none !important;
     }
 
-    .event-card {
-      margin-top: 28px;
-      padding: 20px 22px;
-      border-radius: 20px;
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid #fbcfe8;
-      text-align: left;
-      box-shadow: 0 10px 28px rgba(219, 39, 119, 0.08);
-    }
-
-    .event-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .event-tag {
-      font-size: 12px;
-      font-weight: 700;
-      color: #be185d;
-      background: #fce7f3;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .event-header h2 {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: #1f1018;
-      margin: 0;
-    }
-
-    .event-meta {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 14px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 10px;
-    }
-
-    .event-meta li {
-      background: #fff5f8;
-      border-radius: 12px;
-      padding: 10px 12px;
-    }
-
-    .meta-label {
-      display: block;
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: #831843;
-      margin-bottom: 2px;
-    }
-
-    .meta-value {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: #2b1922;
-    }
-
-    .event-note {
-      margin: 0;
-      font-size: 0.9rem;
-      line-height: 1.5;
-      color: #5c4350;
-    }
-
     @keyframes popIn {
       from {
         opacity: 0;
@@ -250,32 +180,6 @@
       <h2 id="resultTitle">aferin adam ol böyle</h2>
       <button class="reset-link" id="resetBtn" type="button">Başa dön</button>
     </div>
-
-    <section class="event-card" aria-labelledby="event-title">
-      <div class="event-header">
-        <span class="event-tag">Etkinlik Detayı</span>
-        <h2 id="event-title">Pazar Buluşması</h2>
-      </div>
-
-      <ul class="event-meta">
-        <li>
-          <span class="meta-label">Tarih</span>
-          <span class="meta-value">Pazar</span>
-        </li>
-        <li>
-          <span class="meta-label">Saat</span>
-          <span class="meta-value">SEEN SEÇÇÇ</span>
-        </li>
-        <li>
-          <span class="meta-label">Konum</span>
-          <span class="meta-value">Üsküdar Tabiiki deee 😉 </span>
-        </li>
-      </ul>
-
-      <p class="event-note">
-        İzin ve zaman durumuna göre en rahat olacağınız saatte buluşmak üzere planlandı.
-      </p>
-    </section>
   </main>
 
   <script>
@@ -293,11 +197,11 @@
     let ty = 0;
 
     const teasingMessages = [
-      "Öyle Miiiiiii ??",
-      "Buluşmamakta Israr Ediyosun Heeeee",
-      "Yok Buluşacağız Kabul Etmiyorum",
-      "Başka Seçneğin Kalmadı Gibi Güzelimm 😉 ",
-      "AFEERRRRRİİİNNN "
+      "O butona basınca etkisi olmuyor, 'Buluşuyoruz' büyüdü 👀",
+      "Yine 'Buluşuyoruz' biraz daha büyüdü...",
+      "Bu seçenek devre dışı, diğeri kocaman oldu fark ettin mi?",
+      "Buluşmuyoruz şıkkı kabul edilmedi, denemeye devam edersen ekranı kaplayacak 😄",
+      "Artık tek mantıklı seçenek ortada duruyor gibi ✨"
     ];
 
     function triggerNoEffect(e) {
