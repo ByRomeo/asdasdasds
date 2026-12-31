@@ -279,7 +279,7 @@
     </section>
   </main>
 
-  <script>
+<script>
     const yesBtn = document.getElementById("yesBtn");
     const noBtn = document.getElementById("noBtn");
     const subtitle = document.getElementById("subtitle");
@@ -330,10 +330,6 @@
     }
 
     noBtn.addEventListener("pointerdown", triggerNoEffect);
-    noBtn.addEventListener("click", (e) => {
-      e.preventDefault();
-      triggerNoEffect(e);
-    });
 
     yesBtn.addEventListener("click", () => {
       arena.style.display = "none";
