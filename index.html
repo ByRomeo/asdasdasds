@@ -131,7 +131,96 @@
     .result-box h2 {
       font-size: 1.8rem;
       color: #be185d;
-      margin-bottom: 8px;
+      margin-bottom: 14px;
+    }
+
+    .reply-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 460px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .reply-form label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #831843;
+    }
+
+    .reply-input {
+      width: 100%;
+      min-height: 76px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid #f9a8d4;
+      background: #ffffff;
+      color: #1f1018;
+      font-family: inherit;
+      font-size: 0.95rem;
+      resize: vertical;
+    }
+
+    .reply-input:focus {
+      outline: 2px solid #ec4899;
+      border-color: transparent;
+    }
+
+    .reply-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .send-reply-btn {
+      background: linear-gradient(135deg, #ec4899 0%, #e11d48 100%);
+      color: #ffffff;
+      padding: 10px 20px;
+      font-size: 0.92rem;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(225, 29, 72, 0.22);
+    }
+
+    .whatsapp-btn {
+      background: #16a34a;
+      color: #ffffff;
+      padding: 10px 18px;
+      font-size: 0.92rem;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.22);
+    }
+
+    .saved-reply {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1px dashed #f472b6;
+      text-align: left;
+      max-width: 460px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .saved-reply.show {
+      display: block;
+    }
+
+    .saved-reply-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #be185d;
+      margin-bottom: 4px;
+    }
+
+    .saved-reply-text {
+      font-size: 0.95rem;
+      color: #1f1018;
+      white-space: pre-wrap;
+      word-break: break-word;
     }
 
     .reset-link {
@@ -249,6 +338,25 @@
 
     <div class="result-box" id="resultBox">
       <h2 id="resultTitle">aferin adam ol böyle</h2>
+
+      <form class="reply-form" id="replyForm">
+        <label for="replyInput">Yanıtını / saat önerini buraya bırakabilirsin:</label>
+        <textarea
+          class="reply-input"
+          id="replyInput"
+          placeholder="Örn: 15:00 uygun, Üsküdar sahilde buluşalım..."
+        ></textarea>
+        <div class="reply-actions">
+          <button class="whatsapp-btn" id="whatsappBtn" type="button">WhatsApp'tan Gönder</button>
+          <button class="send-reply-btn" type="submit">Yanıtı Bırak</button>
+        </div>
+      </form>
+
+      <div class="saved-reply" id="savedReply">
+        <div class="saved-reply-title">Bırakılan Yanıt</div>
+        <div class="saved-reply-text" id="savedReplyText"></div>
+      </div>
+
       <button class="reset-link" id="resetBtn" type="button">Başa dön</button>
     </div>
 
@@ -287,6 +395,15 @@
     const resultTitle = document.getElementById("resultTitle");
     const resetBtn = document.getElementById("resetBtn");
     const arena = document.getElementById("arena");
+    const replyForm = document.getElementById("replyForm");
+    const replyInput = document.getElementById("replyInput");
+    const whatsappBtn = document.getElementById("whatsappBtn");
+    const savedReply = document.getElementById("savedReply");
+    const savedReplyText = document.getElementById("savedReplyText");
+
+    const STORAGE_KEY = "pazar_bulusma_yaniti";
+    // Kendi numaranı ülke koduyla yaz, örn: "905551234567" (boş bırakırsan kişi seçtirir)
+    const WHATSAPP_PHONE = "";
 
     let noAttempts = 0;
     let yesScale = 1;
@@ -300,6 +417,17 @@
       "Başka Seçneğin Kalmadı Gibi Güzelimm 😉 ",
       "AFEERRRRRİİİNNN "
     ];
+
+    function renderSavedReply() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved && saved.trim()) {
+        savedReplyText.textContent = saved.trim();
+        savedReply.classList.add("show");
+      } else {
+        savedReplyText.textContent = "";
+        savedReply.classList.remove("show");
+      }
+    }
 
     function triggerNoEffect(e) {
       if (e) e.preventDefault();
@@ -336,6 +464,30 @@
       subtitle.textContent = "";
       resultTitle.textContent = "aferin adam ol böyle";
       resultBox.classList.add("show");
+      renderSavedReply();
+    });
+
+    replyForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = replyInput.value.trim();
+      if (!text) return;
+      localStorage.setItem(STORAGE_KEY, text);
+      renderSavedReply();
+      replyInput.value = "";
+    });
+
+    whatsappBtn.addEventListener("click", () => {
+      const currentText = replyInput.value.trim() || localStorage.getItem(STORAGE_KEY) || "Pazar günü buluşuyoruz!";
+      if (replyInput.value.trim()) {
+        localStorage.setItem(STORAGE_KEY, replyInput.value.trim());
+        renderSavedReply();
+      }
+      const message = encodeURIComponent(`Pazar Buluşması Yanıtım: ${currentText}`);
+      const phone = WHATSAPP_PHONE.replace(/\D/g, "");
+      const url = phone
+        ? `https://wa.me/${phone}?text=${message}`
+        : `https://wa.me/?text=${message}`;
+      window.open(url, "_blank", "noopener,noreferrer");
     });
 
     resetBtn.addEventListener("click", () => {
